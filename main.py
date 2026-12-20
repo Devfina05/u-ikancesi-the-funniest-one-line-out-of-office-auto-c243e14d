@@ -27,8 +27,8 @@ than emitting an entry the gate would reject.
 
 from pathlib import Path
 
-# The whole entry. Counted and checked below; kept well under the
-# 200-character ceiling so the joke stays punchy instead of padded.
+# The whole entry, in one line. Counted and checked below; kept well
+# under the 200-character ceiling so the joke stays punchy, not padded.
 LINE = (
     "Out of office until Monday: your email will be ignored from the "
     "beach this week, rather than from my desk as tradition demands."
@@ -48,8 +48,8 @@ def validate(line: str) -> str:
         raise ValueError(
             f"entry is {len(line)} characters; gate allows 1-{MAX_CHARS}"
         )
-    # Round-trip through UTF-8 so an unencodable character can never
-    # reach the output file and fail the gate's UTF-8 check.
+    # Round-trip through UTF-8 first, so an unencodable character can
+    # never reach the output file and fail the gate's UTF-8 check.
     line.encode("utf-8").decode("utf-8")
     return line
 
